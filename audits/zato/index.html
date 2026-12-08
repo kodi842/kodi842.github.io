@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Prepared for ZATO | Reddit Buyer Signal Audit (Last 7 Days)</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #fffefa;
+      --surface-subtle: #f2f0e8;
+      --ink: #202923;
+      --muted: #687168;
+      --faint: #687168;
+      --border: #dedfd5;
+      --forest-dark: #171e19;
+      --forest: #386449;
+      --forest-bg: #e7f0e9;
+      --sage: #b5ce8c;
+      --sage-bg: #eef4e5;
+      --stone-bg: #efede4;
+      --amber: #8a5a18;
+      --amber-bg: #faf2e3;
+      --shadow: 0 1px 2px rgba(23, 30, 25, 0.05), 0 8px 24px rgba(23, 30, 25, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #171e19 0%, #202923 70%, #2b3d31 100%);
+      color: #f6f5f0;
+      border: 1px solid #2e3b32;
+      border-radius: 16px;
+      padding: 32px 32px 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #fffefa;
+    }
+    .hero-offer {
+      margin: 0 0 18px;
+      color: #d6dad1;
+      font-size: 15px;
+      max-width: 760px;
+    }
+    .sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sub-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(181, 206, 140, 0.12);
+      color: #e9eee4;
+      border: 1px solid rgba(181, 206, 140, 0.28);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-card.kpi-highlight {
+      border-color: #b7c9b9;
+      background: linear-gradient(180deg, #fffefa 0%, #eff5ef 100%);
+    }
+    .kpi-card.kpi-highlight .kpi-value { color: var(--forest); }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 8px 0 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-header-warm {
+      margin-top: 28px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .section-header span {
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .lead-card-warm {
+      background: #fcfbf6;
+    }
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .lead-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-rank { background: var(--forest-dark); color: #fffefa; }
+    .badge-hot { background: var(--forest); color: #fffefa; }
+    .badge-warm { background: var(--stone-bg); color: #4d574f; border: 1px solid var(--border); }
+    .badge-forest { background: var(--forest-bg); color: var(--forest); }
+    .badge-sage { background: var(--sage-bg); color: #2d4c38; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-stone { background: var(--stone-bg); color: var(--ink); }
+    .badge-outline { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .thread-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      text-decoration: none;
+    }
+    .thread-link:hover { text-decoration: underline; }
+    .lead-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .lead-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .lead-title a:hover { color: var(--forest); }
+    .lead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--faint);
+      margin-bottom: 14px;
+    }
+    .meta-sub { font-weight: 600; color: var(--ink); }
+    .age-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--forest);
+      border: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      margin-bottom: 4px;
+    }
+    .pain-quote {
+      margin: 0 0 14px;
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--forest);
+      border-radius: 0 8px 8px 0;
+    }
+    .pain-quote p {
+      margin: 0;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .why-box {
+      margin-bottom: 14px;
+    }
+    .why-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .draft-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 10px 14px;
+    }
+    .draft-box summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+    }
+    .draft-box summary::-webkit-details-marker { display: none; }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+    .draft-text {
+      margin: 10px 0 2px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .footer-cta {
+      margin-top: 32px;
+      background: var(--forest-dark);
+      color: #f6f5f0;
+      border: 1px solid #2e3b32;
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-cta p {
+      margin: 0;
+      font-size: 15px;
+      max-width: 600px;
+      color: #e1e4dc;
+    }
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--forest);
+      color: #fffefa;
+    }
+    .cta-btn.secondary {
+      background: rgba(181, 206, 140, 0.14);
+      color: var(--sage);
+      border: 1px solid rgba(181, 206, 140, 0.3);
+    }
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .lead-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span>Reddit B2B Signal Audit</span>
+        <span>&bull;</span>
+        <span>Last 7 Days</span>
+        <span>&bull;</span>
+        <span>Generated Dec 08, 2026 20:32 UTC</span>
+      </div>
+      <h1>Prepared for ZATO</h1>
+      <p class="hero-offer">Done-for-you technical SEO audits and recovery, B2B SaaS &amp; Shopify organic growth, Google Ads / Performance Max management, Merchant Center feed fixes, and conversion/tracking audits for growing brands.</p>
+      <div class="sub-pills"><span class="sub-pill">r/SEO</span> <span class="sub-pill">r/TechSEO</span> <span class="sub-pill">r/PPC</span> <span class="sub-pill">r/GoogleAds</span> <span class="sub-pill">r/shopify</span> <span class="sub-pill">r/ecommerce</span> <span class="sub-pill">r/smallbusiness</span> <span class="sub-pill">r/digital_marketing</span></div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Pipeline Funnel Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Threads Scanned</div>
+        <div class="kpi-value">764</div>
+        <div class="kpi-sub">616 unique &rarr; 208 prefiltered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Noise Filtered</div>
+        <div class="kpi-value">758</div>
+        <div class="kpi-sub">99% rejected across prefilter &amp; AI triage</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High-Intent Leads Found</div>
+        <div class="kpi-value">6</div>
+        <div class="kpi-sub">1 hot &middot; 5 warm</div>
+      </div>
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-label">AI Pipeline Cost</div>
+        <div class="kpi-value">$0.35</div>
+        <div class="kpi-sub">Stage 1: $0.0096 &middot; Stage 2: $0.34</div>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2>Hot Buying Signals (1)</h2>
+      <span>Sorted by combined ICP fit &amp; buying intent</span>
+    </div>
+
+    <section aria-label="Hot Signal Leads">
+
+      <article class="lead-card">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#1</span>
+            <span class="badge badge-hot">Hot</span>
+            <span class="badge badge-forest">Fit 96</span>
+            <span class="badge badge-forest">Intent 94</span>
+            <span class="badge badge-amber">Agency Search</span>
+            <span class="badge badge-outline">SaaS Founder (7-figure ARR)</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/googleads/comments/1yd6nb4/help_needed_profitable_saas/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/googleads/comments/1yd6nb4/help_needed_profitable_saas/" target="_blank" rel="noopener noreferrer">Help Needed Profitable Saas</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/googleads</span>
+          <span>&middot;</span>
+          <span>u/abyssalvalue</span>
+          <span>&middot;</span>
+          <span>Dec 05, 2026 02:42 UTC <span class="age-pill">3d ago</span></span>
+          <span>&middot;</span><span>22 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;we are spending $500-$700 a day nowadays sometimes without conversion. It used to bring in 3-5 conversions per day.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>A profitable 7-figure ARR SaaS is burning $500-700/day on Google Ads with conversions dropping to zero and openly says the current manager is not working. Budget, urgency and an explicit request for expert help make this a prime Google Ads recovery and tracking audit lead.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Going from 3-5 daily conversions to days with none at that spend usually points to one of two things before it&#x27;s a targeting issue: the conversion action or its tracking broke or got changed, or smart bidding lost its signal and drifted to junk traffic. I&#x27;d check conversion status and recent change history first, then search terms. Did the drop line up with any site or tag changes?</pre>
+        </details>
+      </article>
+    </section>
+
+    <div class="section-header section-header-warm">
+      <h2>Warm / High-Fit Signals (5)</h2>
+      <span>Strong ICP match with early or transitional intent</span>
+    </div>
+
+    <section aria-label="Warm Signal Leads">
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#2</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 72</span>
+            <span class="badge badge-stone">Intent 58</span>
+            <span class="badge badge-amber">Process Pain</span>
+            <span class="badge badge-outline">Founder of a Programmatic SEO / Web Services Business</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/TechSEO/comments/1ydoj79/whole_site_dropped_to_3_of_impressions_in_one/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/TechSEO/comments/1ydoj79/whole_site_dropped_to_3_of_impressions_in_one/" target="_blank" rel="noopener noreferrer">Whole site dropped to ~3% of impressions in one hour (Dec 2, 00:00 PT). Pages still indexed, Googlebot 200s, no manual action. What else should we look at?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/TechSEO</span>
+          <span>&middot;</span>
+          <span>u/LooseCartographer989</span>
+          <span>&middot;</span>
+          <span>Dec 05, 2026 18:24 UTC <span class="age-pill">3d ago</span></span>
+          <span>&middot;</span><span>13 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;Whole site dropped to ~3% of impressions in one hour (Dec 2, 00:00 PT).&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>Active site with about 170k daily impressions and 6.5M programmatic pages lost roughly 97% of its traffic, and they have already ruled out the basic technical causes. This is a recovery audit case (scaled-content assessment, index pruning), and the author is clearly deep in diagnosis mode.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">The crawl collapse followed by a same-hour sitewide step reads to me like a site-level quality reassessment, not a technical fault. Your server checks rule out most of the infra side. With 6.5M pages built from open registry data that other sites also publish, recovery usually starts by shrinking the indexable set to pages with unique value. Do the company pages carry anything beyond the raw registry fields?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#3</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-stone">Fit 58</span>
+            <span class="badge badge-sage">Intent 66</span>
+            <span class="badge badge-amber">Agency Search</span>
+            <span class="badge badge-outline">Stablecoin Payments App Marketing Lead</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/digital_marketing/comments/1yftmso/how_do_you_check_a_crypto_marketing_agency_before/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/digital_marketing/comments/1yftmso/how_do_you_check_a_crypto_marketing_agency_before/" target="_blank" rel="noopener noreferrer">How do you check a crypto marketing agency before signing?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/digital_marketing</span>
+          <span>&middot;</span>
+          <span>u/AdFabulous401</span>
+          <span>&middot;</span>
+          <span>Dec 08, 2026 09:55 UTC <span class="age-pill">10h ago</span></span>
+          <span>&middot;</span><span>7 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;The contract asked for 2 quarters paid upfront. Only KPI in it was impressions, thats why I decided to stop that and ask more time to think.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>They are actively vetting two marketing agencies with real budget (two quarters upfront was on the table), so a vetting-focused answer could earn trust. The offer is crypto marketing rather than SEO/PPC, so fit is partial, and Google Ads or tracking audits are the likely angle.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Your three questions are solid. I&#x27;d add two. Ask how they&#x27;d set up tracking so you can see signups and funded wallets per channel, not just clicks, and ask for a 60-90 day opt-out instead of two quarters prepaid. If they resist measuring cost per funded user, that tells you plenty. Which channels are they pitching, paid search or mostly influencers?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#4</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 66</span>
+            <span class="badge badge-stone">Intent 58</span>
+            <span class="badge badge-amber">Process Pain</span>
+            <span class="badge badge-outline">Shopify Store Owner</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/shopify/comments/1yf1ff5/autopilot_broken/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/shopify/comments/1yf1ff5/autopilot_broken/" target="_blank" rel="noopener noreferrer">Autopilot broken?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/shopify</span>
+          <span>&middot;</span>
+          <span>u/Sailor-D</span>
+          <span>&middot;</span>
+          <span>Dec 07, 2026 11:59 UTC <span class="age-pill">1d ago</span></span>
+          <span>&middot;</span><span>16 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;It is showing only 579 sessions for december with no conversions. Still $2k left in my monthly budget.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>Active Shopify store owner with a real $2k/month marketing budget and zero conversions, who has already exhausted Shopify support. A tracking and campaign setup audit is a natural fit for Google Ads, Merchant Center and conversion tracking services.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">579 sessions with zero conversions usually points to one of two things: conversion tracking isn&#x27;t actually firing, or the traffic is low-intent because the automated campaign is leaning on broad placements. I&#x27;d check whether purchase events are recording in GA4 and Google Ads before touching the budget. Do you see any add-to-carts at all in those sessions?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#5</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 66</span>
+            <span class="badge badge-stone">Intent 55</span>
+            <span class="badge badge-amber">Competitor Complaint</span>
+            <span class="badge badge-outline">Furniture E-commerce Store Owner</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/ecommerce/comments/1yckrpe/taking_our_furniture_store_back_from_an_agency/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/ecommerce/comments/1yckrpe/taking_our_furniture_store_back_from_an_agency/" target="_blank" rel="noopener noreferrer">Taking our furniture store back from an agency that bills for every small edit</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/ecommerce</span>
+          <span>&middot;</span>
+          <span>u/Different_Pain5781</span>
+          <span>&middot;</span>
+          <span>Dec 04, 2026 10:17 UTC <span class="age-pill">4d ago</span></span>
+          <span>&middot;</span><span>34 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;Taking our furniture store back from an agency that bills for every small edit&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>An active e-commerce store owner is leaving an agency over billing, so they are in a transition where an audit of tracking, feeds, SEO and ads is useful. The pain is about edit costs rather than performance, so the opening is to offer a clean handoff audit and then performance-focused ongoing work.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Agency billing models like that are frustrating. Before the handoff, make sure you own the admin accounts outright: store platform, domain registrar, Analytics, Search Console, Merchant Center and Ads. Agencies often hold those under their own login, and that is what makes leaving painful. It is also worth auditing tracking and redirects so nothing breaks in the transition. Are you taking edits fully in-house or just renegotiating?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#6</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 66</span>
+            <span class="badge badge-stone">Intent 55</span>
+            <span class="badge badge-amber">Agency Search</span>
+            <span class="badge badge-outline">SMB Owner (Google Ads Advertiser)</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/smallbusiness/comments/1yczbol/does_anyone_use_a_ppc_agency_for_google_ads_how/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/smallbusiness/comments/1yczbol/does_anyone_use_a_ppc_agency_for_google_ads_how/" target="_blank" rel="noopener noreferrer">Does anyone use a PPC agency for Google ads? How much do you pay them?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/smallbusiness</span>
+          <span>&middot;</span>
+          <span>u/Far_Set561</span>
+          <span>&middot;</span>
+          <span>Dec 04, 2026 21:02 UTC <span class="age-pill">3d ago</span></span>
+          <span>&middot;</span><span>15 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;Does anyone use a PPC agency for Google ads? How much do you pay them?&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>The author is actively vetting PPC agencies and benchmarking pricing, which points to an SMB with live or planned Google Ads spend. Details on revenue, spend and current pain are missing, so the first step is to qualify budget and goals.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Rates vary a lot by model. Most agencies charge either a flat monthly retainer or a percentage of ad spend, often 10-20%. The number matters less than what&#x27;s included. Ask whether they handle conversion tracking, negative keyword work and feed or landing page fixes, or only adjust bids. Roughly what monthly ad spend are you looking at? That usually decides which pricing model makes sense.</pre>
+        </details>
+      </article>
+    </section>
+
+    <footer class="footer-cta">
+      <p>This report was built by a dedicated Reddit monitoring pipeline. If you want daily SEO and PPC buyer signals like these sent to your Slack or inbox, reply to my message or reach out below.</p>
+      <div class="footer-links">
+        <a class="cta-btn" href="https://kodi842.github.io/" target="_blank" rel="noopener noreferrer">Portfolio &amp; Case Studies</a>
+        <a class="cta-btn secondary" href="https://t.me/kodi842_dev" target="_blank" rel="noopener noreferrer">Telegram @kodi842_dev</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var box = btn.closest(".draft-box");
+          var pre = box ? box.querySelector(".draft-text") : null;
+          var text = pre ? pre.textContent : "";
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+          } else {
+            fallbackCopy(text);
+          }
+          var orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
