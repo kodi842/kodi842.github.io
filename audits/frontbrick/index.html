@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Prepared for frontBrick | Reddit Buyer Signal Audit (Last 7 Days)</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #fffefa;
+      --surface-subtle: #f2f0e8;
+      --ink: #202923;
+      --muted: #687168;
+      --faint: #687168;
+      --border: #dedfd5;
+      --forest-dark: #171e19;
+      --forest: #386449;
+      --forest-bg: #e7f0e9;
+      --sage: #b5ce8c;
+      --sage-bg: #eef4e5;
+      --stone-bg: #efede4;
+      --amber: #8a5a18;
+      --amber-bg: #faf2e3;
+      --shadow: 0 1px 2px rgba(23, 30, 25, 0.05), 0 8px 24px rgba(23, 30, 25, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #171e19 0%, #202923 70%, #2b3d31 100%);
+      color: #f6f5f0;
+      border: 1px solid #2e3b32;
+      border-radius: 16px;
+      padding: 32px 32px 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #fffefa;
+    }
+    .hero-offer {
+      margin: 0 0 18px;
+      color: #d6dad1;
+      font-size: 15px;
+      max-width: 760px;
+    }
+    .sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sub-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(181, 206, 140, 0.12);
+      color: #e9eee4;
+      border: 1px solid rgba(181, 206, 140, 0.28);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-card.kpi-highlight {
+      border-color: #b7c9b9;
+      background: linear-gradient(180deg, #fffefa 0%, #eff5ef 100%);
+    }
+    .kpi-card.kpi-highlight .kpi-value { color: var(--forest); }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 8px 0 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-header-warm {
+      margin-top: 28px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .section-header span {
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .lead-card-warm {
+      background: #fcfbf6;
+    }
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .lead-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-rank { background: var(--forest-dark); color: #fffefa; }
+    .badge-hot { background: var(--forest); color: #fffefa; }
+    .badge-warm { background: var(--stone-bg); color: #4d574f; border: 1px solid var(--border); }
+    .badge-forest { background: var(--forest-bg); color: var(--forest); }
+    .badge-sage { background: var(--sage-bg); color: #2d4c38; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-stone { background: var(--stone-bg); color: var(--ink); }
+    .badge-outline { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .thread-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      text-decoration: none;
+    }
+    .thread-link:hover { text-decoration: underline; }
+    .lead-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .lead-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .lead-title a:hover { color: var(--forest); }
+    .lead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--faint);
+      margin-bottom: 14px;
+    }
+    .meta-sub { font-weight: 600; color: var(--ink); }
+    .age-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--forest);
+      border: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      margin-bottom: 4px;
+    }
+    .pain-quote {
+      margin: 0 0 14px;
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--forest);
+      border-radius: 0 8px 8px 0;
+    }
+    .pain-quote p {
+      margin: 0;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .why-box {
+      margin-bottom: 14px;
+    }
+    .why-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .draft-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 10px 14px;
+    }
+    .draft-box summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+    }
+    .draft-box summary::-webkit-details-marker { display: none; }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+    .draft-text {
+      margin: 10px 0 2px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .footer-cta {
+      margin-top: 32px;
+      background: var(--forest-dark);
+      color: #f6f5f0;
+      border: 1px solid #2e3b32;
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-cta p {
+      margin: 0;
+      font-size: 15px;
+      max-width: 600px;
+      color: #e1e4dc;
+    }
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--forest);
+      color: #fffefa;
+    }
+    .cta-btn.secondary {
+      background: rgba(181, 206, 140, 0.14);
+      color: var(--sage);
+      border: 1px solid rgba(181, 206, 140, 0.3);
+    }
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .lead-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span>Reddit B2B Signal Audit</span>
+        <span>&bull;</span>
+        <span>Last 7 Days</span>
+        <span>&bull;</span>
+        <span>Generated Dec 08, 2026 17:32 UTC</span>
+      </div>
+      <h1>Prepared for frontBrick</h1>
+      <p class="hero-offer">Done-for-you B2B outbound infrastructure, Clay + AI enrichment workflows, cold email deliverability recovery, and targeted appointment-setting pipelines for B2B SaaS and service companies.</p>
+      <div class="sub-pills"><span class="sub-pill">r/SaaS</span> <span class="sub-pill">r/b2bmarketing</span> <span class="sub-pill">r/coldemail</span> <span class="sub-pill">r/sales</span> <span class="sub-pill">r/Entrepreneur</span> <span class="sub-pill">r/leadgeneration</span> <span class="sub-pill">r/agencies</span> <span class="sub-pill">r/marketing</span></div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Pipeline Funnel Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Threads Scanned</div>
+        <div class="kpi-value">581</div>
+        <div class="kpi-sub">483 unique &rarr; 97 prefiltered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Noise Filtered</div>
+        <div class="kpi-value">575</div>
+        <div class="kpi-sub">99% rejected across prefilter &amp; AI triage</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High-Intent Leads Found</div>
+        <div class="kpi-value">6</div>
+        <div class="kpi-sub">3 hot &middot; 3 warm</div>
+      </div>
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-label">AI Pipeline Cost</div>
+        <div class="kpi-value">$0.26</div>
+        <div class="kpi-sub">Stage 1: $0.0043 &middot; Stage 2: $0.26</div>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2>Hot Buying Signals (3)</h2>
+      <span>Sorted by combined ICP fit &amp; buying intent</span>
+    </div>
+
+    <section aria-label="Hot Signal Leads">
+
+      <article class="lead-card">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#1</span>
+            <span class="badge badge-hot">Hot</span>
+            <span class="badge badge-forest">Fit 88</span>
+            <span class="badge badge-forest">Intent 82</span>
+            <span class="badge badge-amber">Agency Search</span>
+            <span class="badge badge-outline">B2B SaaS Founder</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/b2bmarketing/comments/1yb3owc/how_do_you_tell_a_real_b2b_demobooking_agency/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/b2bmarketing/comments/1yb3owc/how_do_you_tell_a_real_b2b_demobooking_agency/" target="_blank" rel="noopener noreferrer">How do you tell a real B2B demo-booking agency from a fluff one?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/b2bmarketing</span>
+          <span>&middot;</span>
+          <span>u/Available_Raise6826</span>
+          <span>&middot;</span>
+          <span>Dec 02, 2026 16:49 UTC <span class="age-pill">6d ago</span></span>
+          <span>&middot;</span><span>16 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;I&#x27;ve been in sales a long time, so the guarantee makes me more suspicious, not less.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>A SaaS founder is actively vetting outbound agencies and asking how to structure guarantees, contracts, and qualified-demo definitions, which maps directly to the client&#x27;s done-for-you outbound and appointment-setting offer. He is wary of pitches, so a value-first answer on infrastructure ownership and demo definitions will build credibility.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Biggest tell for me is who owns the infrastructure. A real shop sets up domains and mailboxes in your name, shows you sending volume and bounce rates weekly, and lets you keep the list if you leave. On guarantees, pay per held demo with a written definition (ICP match, decision maker, showed up) beats a flat number of booked ones. Setup fees are fine if they&#x27;re tied to a fixed scope. What niche are you selling into?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#2</span>
+            <span class="badge badge-hot">Hot</span>
+            <span class="badge badge-sage">Fit 78</span>
+            <span class="badge badge-sage">Intent 72</span>
+            <span class="badge badge-amber">Process Pain</span>
+            <span class="badge badge-outline">B2B Tech Consulting Founder</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/sales/comments/1yg2cdn/i_need_a_sanity_check_about_to_fire_my_third/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/sales/comments/1yg2cdn/i_need_a_sanity_check_about_to_fire_my_third/" target="_blank" rel="noopener noreferrer">I need a sanity check. About to fire my third salesperson.</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/sales</span>
+          <span>&middot;</span>
+          <span>u/thegarr</span>
+          <span>&middot;</span>
+          <span>Dec 08, 2026 17:02 UTC <span class="age-pill">30m ago</span></span>
+          <span>&middot;</span><span>18 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;Not a single person I hire seems to be able to figure out what to do with this skillset and how to sell it.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>Founder of a B2B tech services firm with a delivery team, burned through three sales hires with almost no pipeline, and personally can&#x27;t sustain outbound. A done-for-you outbound and appointment-setting engine fits directly, and he is at a decision point on the current rep.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Three bad hires in a row often points at the role, not the people. Networking-led selling takes 6-12 months to show up and is hard to measure. Many founders in your spot get faster signal by separating pipeline generation from closing: a systematic outbound motion books qualified meetings, and the rep or you only run the calls. Before firing her, what does her weekly activity actually look like?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#3</span>
+            <span class="badge badge-hot">Hot</span>
+            <span class="badge badge-sage">Fit 72</span>
+            <span class="badge badge-sage">Intent 68</span>
+            <span class="badge badge-amber">Hiring / Vendor Search</span>
+            <span class="badge badge-outline">SaaS Co-Founder</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/LeadGeneration/comments/1yeyagi/need_helping_hand_to_generate_first_50_leads/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/LeadGeneration/comments/1yeyagi/need_helping_hand_to_generate_first_50_leads/" target="_blank" rel="noopener noreferrer">Need helping hand to generate first 50 leads</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/LeadGeneration</span>
+          <span>&middot;</span>
+          <span>u/steveharrry</span>
+          <span>&middot;</span>
+          <span>Dec 07, 2026 08:43 UTC <span class="age-pill">1d ago</span></span>
+          <span>&middot;</span><span>31 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;5 outbound emails per day to lead gen agencies. we couldn&#x27;t find our first customer.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>Early-stage B2B SaaS co-founder with no traction who is explicitly asking for channel advice or someone to generate leads for them. Budget may be tight, but the outbound gap and openness to outside help make them a workable pilot-style appointment-setting prospect.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Five emails a day is too little volume to learn anything. You can&#x27;t tell if the offer, list, or copy is off. With a phone validator, I&#x27;d narrow to agencies that run cold calling or SMS, since bad numbers hurt them directly. Then send a few hundred a week with one specific angle. Are you sending from a separate domain with warmup?</pre>
+        </details>
+      </article>
+    </section>
+
+    <div class="section-header section-header-warm">
+      <h2>Warm / High-Fit Signals (3)</h2>
+      <span>Strong ICP match with early or transitional intent</span>
+    </div>
+
+    <section aria-label="Warm Signal Leads">
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#4</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-stone">Fit 62</span>
+            <span class="badge badge-sage">Intent 72</span>
+            <span class="badge badge-amber">Tool Search</span>
+            <span class="badge badge-outline">Sales Lead / Outbound Team Owner</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/sales/comments/1yfcjke/anyone_else_feel_like_multichannel_outbound_has/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/sales/comments/1yfcjke/anyone_else_feel_like_multichannel_outbound_has/" target="_blank" rel="noopener noreferrer">Anyone else feel like multichannel outbound has turned into 80% tab management and 20% actual selling?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/sales</span>
+          <span>&middot;</span>
+          <span>u/SpecificOk6037</span>
+          <span>&middot;</span>
+          <span>Dec 07, 2026 19:41 UTC <span class="age-pill">21h ago</span></span>
+          <span>&middot;</span><span>27 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;two hours later my email tool still sent him a bump email on the exact same thing because the two tools dont talk to each other.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>They run multichannel outbound across email, LinkedIn and X, and say email deliverability has been brutal. They are actively asking how to unify the workflow. This opens the door to outbound infrastructure, reply-based sequence suppression and a managed pipeline.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">The bump-after-reply issue is usually a stop-rule problem more than a tool problem. Whatever catches the LinkedIn or X reply has to pause the email sequence for that contact automatically, even if it&#x27;s just a webhook that flips a status field. Also pipe all social replies into one shared channel so warm ones don&#x27;t sit in message requests for days. Are your sequences running from one tool or several?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#5</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 72</span>
+            <span class="badge badge-stone">Intent 58</span>
+            <span class="badge badge-amber">Process Pain</span>
+            <span class="badge badge-outline">B2B Startup Founder / Outbound Lead</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/b2bmarketing/comments/1yfd7nd/how_do_you_keep_cold_outbound_away_from_your_main/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/b2bmarketing/comments/1yfd7nd/how_do_you_keep_cold_outbound_away_from_your_main/" target="_blank" rel="noopener noreferrer">How do you keep cold outbound away from your main brand domain?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/b2bmarketing</span>
+          <span>&middot;</span>
+          <span>u/New-Ad-9377</span>
+          <span>&middot;</span>
+          <span>Dec 07, 2026 20:07 UTC <span class="age-pill">21h ago</span></span>
+          <span>&middot;</span><span>0 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;We want to send more of it without putting the domain we use with customers and investors at risk.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>An early-stage B2B startup is setting up cold email infrastructure and deciding between a subdomain and a lookalike domain, which is exactly where done-for-you deliverability and outbound setup helps. They are asking for architecture advice before launch, so it is a good moment to step in as the expert.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Go with separate lookalike domains, not a subdomain. Reputation can bleed across a root domain, and a subdomain isn&#x27;t fully isolated. Run 2-3 secondary domains with their own mailboxes, warm them up properly, and keep volume per inbox low. For handover, keep the thread on the cold domain until they book, then have the main-domain rep join the invite. Switching mid-thread tends to look odd and kills replies. Are you planning to start with one domain or several?</pre>
+        </details>
+      </article>
+
+      <article class="lead-card lead-card-warm">
+        <div class="lead-top">
+          <div class="lead-badges">
+            <span class="badge badge-rank">#6</span>
+            <span class="badge badge-warm">Warm</span>
+            <span class="badge badge-sage">Fit 68</span>
+            <span class="badge badge-stone">Intent 58</span>
+            <span class="badge badge-amber">Process Pain</span>
+            <span class="badge badge-outline">Early-Stage Vertical SaaS Founder</span>
+          </div>
+          <a class="thread-link" href="https://www.reddit.com/r/SaaS/comments/1yds7dd/built_a_vertical_saas_around_fragmented/" target="_blank" rel="noopener noreferrer">Open Reddit Thread &rarr;</a>
+        </div>
+
+        <h3 class="lead-title">
+          <a href="https://www.reddit.com/r/SaaS/comments/1yds7dd/built_a_vertical_saas_around_fragmented/" target="_blank" rel="noopener noreferrer">Built a vertical SaaS around fragmented government data. Now how do I approach customer acquisition?</a>
+        </h3>
+
+        <div class="lead-meta">
+          <span class="meta-sub">r/SaaS</span>
+          <span>&middot;</span>
+          <span>u/Anonymous_Moose28</span>
+          <span>&middot;</span>
+          <span>Dec 05, 2026 21:04 UTC <span class="age-pill">2d ago</span></span>
+          <span>&middot;</span><span>16 comments</span>
+        </div>
+
+        <blockquote class="pain-quote">
+          <div class="section-label">Pain Quote</div>
+          <p>&ldquo;I&#x27;m now focused on finding the most effective customer acquisition strategy.&rdquo;</p>
+        </blockquote>
+
+        <div class="why-box">
+          <div class="section-label">Why It Fits</div>
+          <p>A solo founder with a live beta, billing in place and zero go-to-market motion is asking how to land their first 10-50 customers and lists cold outreach as an option. Their permit data is a natural trigger for personalized outbound, which suits a done-for-you Clay enrichment and appointment-setting build.</p>
+        </div>
+
+        <details open class="draft-box">
+          <summary>
+            <span>Suggested Outreach Draft</span>
+            <button type="button" class="copy-btn">Copy draft</button>
+          </summary>
+          <pre class="draft-text">Permit data is a strong wedge because the trigger is built in: a new permit is a reason to reach out today. For your first 10-50, I&#x27;d pick one vertical, say solar or roofing, in your 2-3 densest markets and email them about permits pulled in their own zip codes last week. Specific local data beats generic positioning. Which of your 42 markets has the richest records?</pre>
+        </details>
+      </article>
+    </section>
+
+    <footer class="footer-cta">
+      <p>This report was built by a dedicated Reddit monitoring pipeline. If you want daily signals like these sent to your Slack or CRM without paying for Clay polling credits, reply to my message or reach out below.</p>
+      <div class="footer-links">
+        <a class="cta-btn" href="https://kodi842.github.io/" target="_blank" rel="noopener noreferrer">Portfolio &amp; Case Studies</a>
+        <a class="cta-btn secondary" href="https://t.me/kodi842_dev" target="_blank" rel="noopener noreferrer">Telegram @kodi842_dev</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var box = btn.closest(".draft-box");
+          var pre = box ? box.querySelector(".draft-text") : null;
+          var text = pre ? pre.textContent : "";
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+          } else {
+            fallbackCopy(text);
+          }
+          var orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
